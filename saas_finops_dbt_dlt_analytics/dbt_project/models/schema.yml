@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_billing_ledger
+    description: "Cleaned payment ledger events joined to order billing metadata."
+    columns:
+      - name: billing_txn_id
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+      - name: billed_amount_cents
+        tests:
+          - not_null
+
+  - name: stg_compute_workloads
+    description: "Line-item compute workload revenue, infrastructure egress cost, and regional topology."
+    columns:
+      - name: workload_line_id
+        tests:
+          - unique
+          - not_null
+      - name: routing_topology
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["same_region", "cross_region"]
+
+  - name: stg_customer_accounts
+    description: "Order-to-organization account mapping."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        tests:
+          - not_null
+
+  - name: fct_compute_unit_economics
+    description: "Order-grain unit economics and invoice-to-ledger reconciliation fact table."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer_tier_usage')
+              field: customer_unique_id
+      - name: reconciliation_status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["EXACT_CENT_MATCH", "ROUNDING_1C_MATCH", "VARIANCE_REVIEW", "MISSING_WORKLOAD_ITEMS", "MISSING_LEDGER_PAYMENT"]
+
+  - name: dim_customer_tier_usage
+    description: "Account-grain usage tier segmentation (Self-Serve, Growth, Enterprise) and regional efficiency."
+    columns:
+      - name: customer_unique_id
+        tests:
+          - unique
+          - not_null
+      - name: usage_tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Self-Serve", "Growth", "Enterprise"]

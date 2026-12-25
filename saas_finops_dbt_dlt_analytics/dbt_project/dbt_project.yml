@@ -1,0 +1,22 @@
+name: "saas_finops_analytics"
+version: "1.0.0"
+config-version: 2
+
+profile: "saas_finops_snowflake"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  saas_finops_analytics:
+    staging:
+      +materialized: view
+      +schema: stg_finops
+    marts:
+      +materialized: table
+      +schema: mart_finops

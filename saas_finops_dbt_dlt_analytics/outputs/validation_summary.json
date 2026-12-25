@@ -1,0 +1,270 @@
+{
+  "generated_at_utc": "2026-12-25T22:11:39.494897+00:00",
+  "dlt_pipeline": {
+    "pipeline_name": "saas_finops_ingestion",
+    "dataset_name": "raw_finops",
+    "dlt_load_id": "dlt_20261225221134",
+    "inserted_at_utc": "2026-12-25T22:11:34.301843+00:00",
+    "incremental_watermark_max_order_ts": "2018-10-17 17:30:18",
+    "total_rows_loaded": 451464,
+    "contracts_validated": 6,
+    "resources": {
+      "orders": {
+        "table_name": "raw_finops__orders",
+        "write_disposition": "merge",
+        "rows_loaded": 99441,
+        "duplicate_pks_detected": 0,
+        "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+      },
+      "customers": {
+        "table_name": "raw_finops__customers",
+        "write_disposition": "merge",
+        "rows_loaded": 99441,
+        "duplicate_pks_detected": 0,
+        "sha256": "c26c17f59f3027a6a0dbeb8f1fa373c38f3323ecc84f225a8f4820e5bb288df8"
+      },
+      "sellers": {
+        "table_name": "raw_finops__sellers",
+        "write_disposition": "merge",
+        "rows_loaded": 3095,
+        "duplicate_pks_detected": 0,
+        "sha256": "31eb9bd50d684526a78f2389413ce61841e97692de7b828fe7d956b534586312"
+      },
+      "products": {
+        "table_name": "raw_finops__products",
+        "write_disposition": "merge",
+        "rows_loaded": 32951,
+        "duplicate_pks_detected": 0,
+        "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+      },
+      "order_items": {
+        "table_name": "raw_finops__order_items",
+        "write_disposition": "merge",
+        "rows_loaded": 112650,
+        "duplicate_pks_detected": 0,
+        "sha256": "4f6abdbbc94036d0df4a76fa0520c072e31a40119d70f7f370fba1e2285d2bcb"
+      },
+      "order_payments": {
+        "table_name": "raw_finops__order_payments",
+        "write_disposition": "merge",
+        "rows_loaded": 103886,
+        "duplicate_pks_detected": 0,
+        "sha256": "61674868ed7b872aac3dcd95bf774448a88f6426b183f21be55f75af021ffdec"
+      }
+    }
+  },
+  "dbt_models": {
+    "models_executed": 5,
+    "row_counts": {
+      "stg_billing_ledger": 103886,
+      "stg_compute_workloads": 112650,
+      "stg_customer_accounts": 99441,
+      "fct_compute_unit_economics": 99441,
+      "dim_customer_tier_usage": 96096
+    },
+    "tests_total": 23,
+    "tests_passed": 23,
+    "test_pass_rate_pct": 100.0,
+    "test_details": [
+      {
+        "name": "unique_stg_billing_ledger_billing_txn_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_billing_ledger_billing_txn_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_billing_ledger_order_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_billing_ledger_billed_amount_cents",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique_stg_compute_workloads_workload_line_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_compute_workloads_workload_line_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_compute_workloads_routing_topology",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values_stg_compute_workloads_routing_topology",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique_stg_customer_accounts_order_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_customer_accounts_order_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_stg_customer_accounts_customer_unique_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique_fct_compute_unit_economics_order_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_fct_compute_unit_economics_order_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_fct_compute_unit_economics_customer_unique_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "relationships_fct_compute_unit_economics_customer_unique_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_fct_compute_unit_economics_reconciliation_status",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values_fct_compute_unit_economics_reconciliation_status",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "unique_dim_customer_tier_usage_customer_unique_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_dim_customer_tier_usage_customer_unique_id",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "not_null_dim_customer_tier_usage_usage_tier",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "accepted_values_dim_customer_tier_usage_usage_tier",
+        "kind": "schema",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "assert_tier_revenue_conservation",
+        "kind": "singular",
+        "failures": 0,
+        "passed": true
+      },
+      {
+        "name": "assert_zero_ledger_variance",
+        "kind": "singular",
+        "failures": 0,
+        "passed": true
+      }
+    ]
+  },
+  "reconciliation": {
+    "raw_ledger_settled_usd": 16008872.12,
+    "fact_table_settled_usd": 16008872.12,
+    "tier_dimension_settled_usd": 16008872.12,
+    "billing_to_ledger_variance_usd": 0.0,
+    "order_reconciliation_breakdown": {
+      "EXACT_CENT_MATCH": 98026,
+      "MISSING_LEDGER_PAYMENT": 1,
+      "MISSING_WORKLOAD_ITEMS": 775,
+      "ROUNDING_1C_MATCH": 273,
+      "VARIANCE_REVIEW": 366
+    },
+    "unit_cost_anomaly_workloads": 4119,
+    "zero_or_negative_payment_rows": 9
+  },
+  "unit_economics": {
+    "same_region_workloads": 40756,
+    "cross_region_workloads": 71894,
+    "same_region_avg_egress_cost_usd": 13.5,
+    "cross_region_avg_egress_cost_usd": 23.74,
+    "same_region_egress_cost_reduction_pct": 43.13,
+    "same_region_gross_margin_pct": 77.08,
+    "cross_region_gross_margin_pct": 69.11,
+    "same_region_gross_margin_lift_pp": 7.97,
+    "projected_colocation_egress_savings_usd": 440325.02
+  },
+  "customer_tiers": [
+    {
+      "usage_tier": "Growth",
+      "account_count": 28143,
+      "order_count": 30109,
+      "workload_count": 37201,
+      "compute_revenue_usd": 5862881.11,
+      "infra_egress_cost_usd": 887962.43,
+      "settled_revenue_usd": 6800387.97,
+      "arpu_usd": 241.64,
+      "avg_same_region_pct": 29.1
+    },
+    {
+      "usage_tier": "Self-Serve",
+      "account_count": 63464,
+      "order_count": 64278,
+      "workload_count": 68224,
+      "compute_revenue_usd": 3910813.33,
+      "infra_egress_cost_usd": 1087643.01,
+      "settled_revenue_usd": 5033930.89,
+      "arpu_usd": 79.32,
+      "avg_same_region_pct": 39.29
+    },
+    {
+      "usage_tier": "Enterprise",
+      "account_count": 4489,
+      "order_count": 5054,
+      "workload_count": 7225,
+      "compute_revenue_usd": 3817949.26,
+      "infra_egress_cost_usd": 280994.0,
+      "settled_revenue_usd": 4174553.26,
+      "arpu_usd": 929.95,
+      "avg_same_region_pct": 25.68
+    }
+  ]
+}

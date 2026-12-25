@@ -1,0 +1,4 @@
+usage_tier,account_count,order_count,workload_count,compute_revenue_usd,infra_egress_cost_usd,settled_revenue_usd,arpu_usd,avg_same_region_pct
+Growth,28143,30109,37201,5862881.11,887962.43,6800387.97,241.64,29.1
+Self-Serve,63464,64278,68224,3910813.33,1087643.01,5033930.89,79.32,39.29
+Enterprise,4489,5054,7225,3817949.26,280994.0,4174553.26,929.95,25.68

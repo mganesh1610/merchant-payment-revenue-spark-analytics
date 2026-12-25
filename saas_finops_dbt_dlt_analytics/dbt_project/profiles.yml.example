@@ -1,0 +1,12 @@
+saas_finops_snowflake:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ANALYTICS_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'FINOPS_PROD') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORM_WH') }}"
+      schema: mart_finops
+      threads: 4

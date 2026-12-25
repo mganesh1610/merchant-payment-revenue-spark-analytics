@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_finops
+    schema: raw_finops
+    description: "dlt-normalized billing, workload, customer, cluster node, and SKU catalog tables."
+    tables:
+      - name: orders
+        description: "Workload billing invoices (99,441 records)."
+      - name: customers
+        description: "Customer account and organization mapping (99,441 order-account rows, 96,096 unique accounts)."
+      - name: sellers
+        description: "Compute cluster / provider nodes (3,095 nodes across 23 regions)."
+      - name: products
+        description: "Workload SKU metadata and resource sizing catalog (32,951 SKUs)."
+      - name: order_items
+        description: "Metered compute and infrastructure egress line items (112,650 rows)."
+      - name: order_payments
+        description: "Settled payment ledger events (103,886 rows)."
